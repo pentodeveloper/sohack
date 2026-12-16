@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.1 Liquid-Glass.tdesktop-theme \
+          gh release create v1.0.2 Liquid-Glass.tdesktop-theme \
             --repo "${GITHUB_REPOSITORY}" \
             --title "Liquid Glass — Telegram Desktop" \
-            --notes "Исправленная версия тёмной темы Liquid Glass для Telegram Desktop. Установка: откройте файл Liquid-Glass.tdesktop-theme в Telegram Desktop и подтвердите применение темы."
+            --notes "Исправленная версия 1.0.2 тёмной темы Liquid Glass для Telegram Desktop. Установка: откройте файл Liquid-Glass.tdesktop-theme в Telegram Desktop и подтвердите применение темы."
