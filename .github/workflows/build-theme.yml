@@ -1,0 +1,33 @@
+name: Build Telegram Liquid Glass theme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "theme/**"
+      - ".github/workflows/build-theme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Telegram Desktop theme
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile, ZIP_DEFLATED
+          with ZipFile("Liquid-Glass.tdesktop-theme", "w", ZIP_DEFLATED) as z:
+              z.write("theme/colors.tdesktop-theme", "colors.tdesktop-theme")
+          PY
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 Liquid-Glass.tdesktop-theme \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Liquid Glass — Telegram Desktop" \
+            --notes "Первая версия тёмной темы Liquid Glass для Telegram Desktop. Установка: откройте файл Liquid-Glass.tdesktop-theme в Telegram Desktop и подтвердите применение темы."
