@@ -1,4 +1,4 @@
-name: Build Telegram Liquid Glass theme
+name: Build FSB Night Telegram Desktop theme
 
 on:
   push:
@@ -20,14 +20,14 @@ jobs:
         run: |
           python3 - <<'PY'
           from zipfile import ZipFile, ZIP_DEFLATED
-          with ZipFile("Liquid-Glass.tdesktop-theme", "w", ZIP_DEFLATED) as z:
+          with ZipFile("FSB-Night-Desktop.tdesktop-theme", "w", ZIP_DEFLATED) as z:
               z.write("theme/colors.tdesktop-theme", "colors.tdesktop-theme")
           PY
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.2 Liquid-Glass.tdesktop-theme \
+          gh release create v2.0.0 FSB-Night-Desktop.tdesktop-theme \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "Liquid Glass — Telegram Desktop" \
-            --notes "Исправленная версия 1.0.2 тёмной темы Liquid Glass для Telegram Desktop. Установка: откройте файл Liquid-Glass.tdesktop-theme в Telegram Desktop и подтвердите применение темы."
+            --title "FSB Night — Telegram Desktop" \
+            --notes "Неофициальная тёмная тема Telegram Desktop в графитовых и полуночных синих оттенках. Установка: откройте файл FSB-Night-Desktop.tdesktop-theme в Telegram Desktop и подтвердите применение."
